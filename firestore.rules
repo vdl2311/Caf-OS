@@ -1,0 +1,53 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // User profile document
+    match /users/{userId} {
+      allow read, write: if true;
+    }
+
+    // Properties (Fazendas)
+    match /properties/{propertyId} {
+      allow read, write: if true;
+    }
+
+    // Plots (Talhões)
+    match /plots/{plotId} {
+      allow read, write: if true;
+    }
+
+    // Field Entries (Diário Inteligente)
+    match /fieldEntries/{entryId} {
+      allow read, write: if true;
+    }
+
+    // Financial (Despesas & Receitas)
+    match /expenses/{expenseId} {
+      allow read, write: if true;
+    }
+    
+    match /revenues/{revenueId} {
+      allow read, write: if true;
+    }
+
+    // Vision & Agronomic Analyses
+    match /visionAnalyses/{analysisId} {
+      allow read, write: if true;
+    }
+
+    // Soil Analyses & AgroTech
+    match /soilAnalyses/{analysisId} {
+      allow read, write: if true;
+    }
+
+    // Alert items
+    match /alerts/{alertId} {
+      allow read, write: if true;
+    }
+
+    // Fallback general match
+    match /{document=**} {
+      allow read, write: if true;
+    }
+  }
+}

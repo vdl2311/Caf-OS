@@ -1,0 +1,91 @@
+{
+  "entities": {
+    "User": {
+      "collection": "users",
+      "fields": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "role": { "type": "string" },
+        "propertyIds": { "type": "array" },
+        "activePropertyId": { "type": "string" },
+        "createdAt": { "type": "string" }
+      }
+    },
+    "Property": {
+      "collection": "properties",
+      "fields": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "ownerName": { "type": "string" },
+        "location": { "type": "string" },
+        "totalAreaHa": { "type": "number" },
+        "productionType": { "type": "string" },
+        "status": { "type": "string" },
+        "mode": { "type": "string" }
+      }
+    },
+    "Plot": {
+      "collection": "plots",
+      "fields": {
+        "id": { "type": "string" },
+        "propertyId": { "type": "string" },
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "areaHa": { "type": "number" },
+        "cultivar": { "type": "string" },
+        "species": { "type": "string" },
+        "ageYears": { "type": "number" },
+        "irrigationType": { "type": "string" },
+        "historicalYieldBagsPerHa": { "type": "number" },
+        "status": { "type": "string" }
+      }
+    },
+    "FieldEntry": {
+      "collection": "fieldEntries",
+      "fields": {
+        "id": { "type": "string" },
+        "propertyId": { "type": "string" },
+        "userId": { "type": "string" },
+        "plotId": { "type": "string" },
+        "plotName": { "type": "string" },
+        "date": { "type": "string" },
+        "category": { "type": "string" },
+        "description": { "type": "string" },
+        "cost": { "type": "number" },
+        "quantity": { "type": "number" },
+        "unit": { "type": "string" },
+        "parsedByAI": { "type": "boolean" },
+        "createdAt": { "type": "string" }
+      }
+    },
+    "Expense": {
+      "collection": "expenses",
+      "fields": {
+        "id": { "type": "string" },
+        "propertyId": { "type": "string" },
+        "userId": { "type": "string" },
+        "plotId": { "type": "string" },
+        "date": { "type": "string" },
+        "category": { "type": "string" },
+        "description": { "type": "string" },
+        "amount": { "type": "number" },
+        "supplier": { "type": "string" }
+      }
+    },
+    "Revenue": {
+      "collection": "revenues",
+      "fields": {
+        "id": { "type": "string" },
+        "propertyId": { "type": "string" },
+        "userId": { "type": "string" },
+        "date": { "type": "string" },
+        "description": { "type": "string" },
+        "amount": { "type": "number" },
+        "bagsSold": { "type": "number" },
+        "pricePerBag": { "type": "number" }
+      }
+    }
+  }
+}

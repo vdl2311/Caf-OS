@@ -1,0 +1,360 @@
+@import "tailwindcss";
+
+/* --------------------------------------------------------------------------
+   CAFÉ OS — Design System & Visual Architecture
+   Dual-Theme Engine: Dark (Noite 🌙) & Light (Dia ☀️)
+   -------------------------------------------------------------------------- */
+
+:root {
+  color-scheme: dark;
+  --theme-transition: background-color 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+                      border-color 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+                      color 0.15s ease,
+                      box-shadow 0.2s ease;
+}
+
+html.dark, html[data-theme="dark"] {
+  color-scheme: dark;
+  background-color: #0c0a09;
+  color: #f5f5f4;
+}
+
+html.light, html[data-theme="light"] {
+  color-scheme: light;
+  background-color: #f8fafc;
+  color: #0f172a;
+}
+
+/* Global typography & transitions */
+body {
+  transition: var(--theme-transition);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* Interactive Card Elevation Hover */
+.card-hover-fx {
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.2s ease;
+}
+
+.card-hover-fx:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px -6px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(245, 158, 11, 0.2);
+}
+
+html.light .card-hover-fx:hover {
+  box-shadow: 0 12px 24px -4px rgba(15, 23, 42, 0.08), 0 0 0 1px rgba(217, 119, 6, 0.2);
+}
+
+/* Interactive Button Click Feedback */
+button {
+  transition: all 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+}
+button:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+/* Custom Minimalist Scrollbar */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #44403c;
+  border-radius: 9999px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #78716c;
+}
+
+html.light .custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+}
+html.light .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* --------------------------------------------------------------------------
+   LIGHT MODE (MODO DIA ☀️) COMPLETE ARCHITECTURAL OVERRIDES
+   Ensures crystal-clear contrast, readable badges, elegant cards and pristine typography
+   -------------------------------------------------------------------------- */
+
+html.light body,
+html.light #root {
+  background-color: #f8fafc !important;
+  color: #0f172a !important;
+}
+
+/* Canvas & Roots */
+html.light .bg-stone-950 {
+  background-color: #ffffff !important;
+  border-color: #e2e8f0 !important;
+  color: #0f172a !important;
+}
+
+html.light header.bg-stone-900\/95,
+html.light header#header-root {
+  background-color: rgba(255, 255, 255, 0.98) !important;
+  border-color: #e2e8f0 !important;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05) !important;
+  color: #0f172a !important;
+}
+
+/* Sidebar & Navigation */
+html.light aside#desktop-sidebar,
+html.light #desktop-sidebar {
+  background-color: #ffffff !important;
+  border-color: #e2e8f0 !important;
+  color: #334155 !important;
+}
+
+html.light #mobile-bottom-nav,
+html.light nav#mobile-bottom-nav {
+  background-color: rgba(255, 255, 255, 0.98) !important;
+  border-color: #e2e8f0 !important;
+}
+
+/* Main Cards, Modules & Modals */
+html.light .bg-stone-900 {
+  background-color: #ffffff !important;
+  border-color: #e2e8f0 !important;
+  box-shadow: 0 2px 8px -2px rgba(15, 23, 42, 0.06), 0 1px 3px -1px rgba(15, 23, 42, 0.04) !important;
+  color: #0f172a !important;
+}
+
+html.light .bg-stone-880,
+html.light .bg-stone-850,
+html.light .bg-stone-800 {
+  background-color: #f8fafc !important;
+  border-color: #e2e8f0 !important;
+  color: #1e293b !important;
+}
+
+html.light .bg-stone-800\/90,
+html.light .bg-stone-800\/80,
+html.light .bg-stone-800\/60,
+html.light .bg-stone-800\/40 {
+  background-color: #f1f5f9 !important;
+  border-color: #e2e8f0 !important;
+  color: #1e293b !important;
+}
+
+html.light .bg-stone-950\/60,
+html.light .bg-stone-950\/50,
+html.light .bg-stone-950\/40,
+html.light .bg-stone-950\/80,
+html.light .bg-stone-950\/90,
+html.light .bg-stone-950\/95,
+html.light .bg-stone-900\/50,
+html.light .bg-stone-900\/95 {
+  background-color: #f8fafc !important;
+  border-color: #e2e8f0 !important;
+  color: #1e293b !important;
+}
+
+/* Hover States in Light Mode */
+html.light .hover\:bg-stone-800:hover,
+html.light .hover\:bg-stone-750:hover,
+html.light .hover\:bg-stone-700:hover {
+  background-color: #f1f5f9 !important;
+  color: #0f172a !important;
+}
+
+html.light .hover\:bg-stone-880:hover {
+  background-color: #f8fafc !important;
+}
+
+/* Borders in Light Mode */
+html.light .border-stone-800,
+html.light .border-stone-800\/90,
+html.light .border-stone-800\/80,
+html.light .border-stone-800\/60,
+html.light .border-stone-900 {
+  border-color: #e2e8f0 !important;
+}
+
+html.light .border-stone-700,
+html.light .border-stone-700\/80,
+html.light .border-stone-700\/60 {
+  border-color: #cbd5e1 !important;
+}
+
+/* High-Contrast Typography Hierarchy in Light Mode */
+html.light .text-stone-100,
+html.light .text-stone-50 {
+  color: #0f172a !important; /* slate-900 */
+}
+
+html.light .text-stone-200 {
+  color: #1e293b !important; /* slate-800 */
+}
+
+html.light .text-stone-300 {
+  color: #334155 !important; /* slate-700 */
+}
+
+html.light .text-stone-400 {
+  color: #475569 !important; /* slate-600 (Contrast 5.1:1) */
+}
+
+html.light .text-stone-500,
+html.light .text-stone-600 {
+  color: #475569 !important; /* slate-600 */
+}
+
+/* Accent colors in Light Mode (Ensure AA minimum contrast against #f8fafc) */
+html.light .text-amber-100,
+html.light .text-amber-200,
+html.light .text-amber-300 {
+  color: #92400e !important; /* amber-800 */
+}
+
+html.light .text-amber-400,
+html.light .text-amber-500,
+html.light .text-amber-600 {
+  color: #b45309 !important; /* amber-700 (Contrast 5.1:1) */
+}
+
+html.light .text-emerald-300,
+html.light .text-emerald-400,
+html.light .text-emerald-500 {
+  color: #047857 !important; /* emerald-700 (Contrast 5.4:1) */
+}
+
+html.light .text-red-300,
+html.light .text-red-400,
+html.light .text-red-500 {
+  color: #b91c1c !important; /* red-700 (Contrast 5.2:1) */
+}
+
+html.light .text-blue-300,
+html.light .text-blue-400,
+html.light .text-blue-500 {
+  color: #1d4ed8 !important; /* blue-700 (Contrast 6.3:1) */
+}
+
+html.light .text-purple-300,
+html.light .text-purple-400,
+html.light .text-purple-500 {
+  color: #6d28d9 !important; /* purple-700 */
+}
+
+/* Form Controls & Inputs in Light Mode */
+html.light input[type="text"],
+html.light input[type="number"],
+html.light input[type="date"],
+html.light input[type="email"],
+html.light input[type="password"],
+html.light input[type="search"],
+html.light textarea,
+html.light select {
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+  border-color: #cbd5e1 !important;
+}
+
+html.light input::placeholder,
+html.light textarea::placeholder {
+  color: #94a3b8 !important;
+}
+
+html.light input:focus,
+html.light textarea:focus,
+html.light select:focus {
+  border-color: #d97706 !important;
+  box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.15) !important;
+}
+
+/* Semantic Badges & Pills in Light Mode (High Contrast & Clean Pastels) */
+html.light .bg-amber-950\/40,
+html.light .bg-amber-950\/60,
+html.light .bg-amber-950\/80,
+html.light .bg-amber-950 {
+  background-color: #fef3c7 !important;
+  border-color: #fcd34d !important;
+  color: #92400e !important;
+}
+
+html.light .bg-emerald-950\/40,
+html.light .bg-emerald-950\/50,
+html.light .bg-emerald-950\/60,
+html.light .bg-emerald-950\/80,
+html.light .bg-emerald-950 {
+  background-color: #d1fae5 !important;
+  border-color: #a7f3d0 !important;
+  color: #065f46 !important;
+}
+
+html.light .bg-red-950\/40,
+html.light .bg-red-950\/60,
+html.light .bg-red-950\/80,
+html.light .bg-red-950 {
+  background-color: #fee2e2 !important;
+  border-color: #fecaca !important;
+  color: #991b1b !important;
+}
+
+html.light .bg-blue-950\/40,
+html.light .bg-blue-950\/60,
+html.light .bg-blue-950\/80,
+html.light .bg-blue-950 {
+  background-color: #dbeafe !important;
+  border-color: #bfdbfe !important;
+  color: #1e40af !important;
+}
+
+html.light .bg-purple-950\/40,
+html.light .bg-purple-950\/60,
+html.light .bg-purple-950\/80,
+html.light .bg-purple-950 {
+  background-color: #f3e8ff !important;
+  border-color: #e9d5ff !important;
+  color: #6b21a8 !important;
+}
+
+/* Light Mode Overrides for Specific Gradients */
+html.light .bg-gradient-to-r.from-stone-900 {
+  background-image: linear-gradient(to right, #ffffff, #fefce8, #fef3c7) !important;
+  border-color: #fde68a !important;
+  box-shadow: 0 4px 16px -2px rgba(245, 158, 11, 0.08) !important;
+}
+
+/* Markdown Typography in Light Mode */
+html.light .markdown-body p,
+html.light .markdown-body li,
+html.light .markdown-body span {
+  color: #1e293b !important;
+}
+
+html.light .markdown-body strong {
+  color: #92400e !important;
+}
+
+html.light .markdown-body h1,
+html.light .markdown-body h2,
+html.light .markdown-body h3 {
+  color: #0f172a !important;
+}
+
+/* Footer in Light Mode */
+html.light footer {
+  background-color: #ffffff !important;
+  border-color: #e2e8f0 !important;
+  color: #64748b !important;
+}
+
+/* Smooth Fade-In Animation */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(3px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
