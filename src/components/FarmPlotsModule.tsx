@@ -155,7 +155,7 @@ export const FarmPlotsModule: React.FC = () => {
   };
 
   return (
-    <div className="space-y-6 pb-12 animate-fadeIn" id="farm-plots-module-root">
+    <div className="space-y-4 sm:space-y-6 pb-4 sm:pb-6 animate-fadeIn" id="farm-plots-module-root">
       {/* Header Bar */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-stone-900 border border-stone-800 rounded-3xl p-5 shadow-lg">
         <div>

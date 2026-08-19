@@ -64,7 +64,7 @@ const MainAppContent: React.FC = () => {
       {/* Top Header Navigation */}
       <Header onToggleMobileMenu={() => setMobileMenuOpen(!mobileMenuOpen)} />
 
-      <div className={`flex-1 flex max-w-7xl w-full mx-auto px-2 sm:px-6 lg:px-8 ${activeModule === 'ia' ? 'py-1 sm:py-4 pb-20 lg:pb-6' : 'py-4 sm:py-6 pb-24 lg:pb-6'} gap-4 sm:gap-6 overflow-x-hidden min-h-0`}>
+      <div className={`flex-1 flex max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 ${activeModule === 'ia' ? 'py-1 sm:py-3 pb-16 lg:pb-6' : 'py-3 sm:py-5 pb-16 lg:pb-6'} gap-4 sm:gap-6 overflow-x-hidden min-h-0`}>
         {/* Responsive Sidebar */}
         <Sidebar mobileOpen={mobileMenuOpen} onCloseMobile={() => setMobileMenuOpen(false)} />
 
@@ -74,9 +74,9 @@ const MainAppContent: React.FC = () => {
         </main>
       </div>
 
-      {/* Footer Branding (Hidden when in full-height chat module on mobile to keep input fixed at the bottom) */}
-      <footer className={`${activeModule === 'ia' ? 'hidden lg:block' : 'block'} border-t ${theme === 'light' ? 'border-slate-200 bg-white/90 text-slate-600' : 'border-stone-900 bg-stone-950/80 text-stone-500'} py-4 pb-20 lg:pb-4 text-center text-sm font-medium transition-colors duration-200`}>
-        <div className="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
+      {/* Footer Branding (Visible on desktop; on mobile the bottom navigation bar is active) */}
+      <footer className={`hidden lg:block border-t ${theme === 'light' ? 'border-slate-200 bg-white text-slate-600' : 'border-stone-900 bg-stone-950/80 text-stone-500'} py-3 text-center text-xs font-medium transition-colors duration-200`}>
+        <div className="max-w-7xl mx-auto px-4 flex flex-row items-center justify-between gap-2">
           <div className="flex items-center gap-2">
             <span className={`font-extrabold ${theme === 'light' ? 'text-slate-800' : 'text-stone-300'}`}>CAFÉ OS — Radar Café IA</span>
             <span>• Plataforma SaaS Agro-Sustentável</span>

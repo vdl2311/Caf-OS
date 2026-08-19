@@ -82,7 +82,7 @@ export const AlertsModule: React.FC = () => {
   };
 
   return (
-    <div className="space-y-6 pb-12 animate-fadeIn" id="alerts-module-root">
+    <div className="space-y-4 sm:space-y-6 pb-4 sm:pb-6 animate-fadeIn" id="alerts-module-root">
       {/* Header Bar */}
       <div className="bg-stone-900 border border-stone-800 rounded-3xl p-5 sm:p-6 shadow-lg flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>

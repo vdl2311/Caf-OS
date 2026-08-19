@@ -95,7 +95,7 @@ export const DashboardModule: React.FC = () => {
   };
 
   return (
-    <div className="space-y-6 pb-12 animate-fadeIn" id="dashboard-module-root">
+    <div className="space-y-4 sm:space-y-6 pb-4 sm:pb-6 animate-fadeIn" id="dashboard-module-root">
       {/* Top Welcome Banner */}
       <div className="bg-gradient-to-r from-stone-900 via-stone-900 to-amber-950/40 border border-stone-800 rounded-3xl p-5 sm:p-6 shadow-lg relative overflow-hidden">
         <div className="absolute right-0 top-0 bottom-0 w-1/3 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-amber-600/10 via-transparent to-transparent pointer-events-none" />

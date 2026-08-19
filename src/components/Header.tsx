@@ -90,7 +90,7 @@ export const Header: React.FC<HeaderProps> = ({ onToggleMobileMenu }) => {
       >
         <div className="max-w-7xl mx-auto flex items-center justify-between gap-2 sm:gap-4">
           {/* Left: Hamburger (Mobile) + Brand Logo */}
-          <div className="flex items-center gap-2 sm:gap-3 min-w-0">
+          <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
             <button
               onClick={onToggleMobileMenu}
               className="lg:hidden p-2 rounded-xl bg-stone-800/90 hover:bg-stone-750 text-stone-300 hover:text-amber-400 border border-stone-700/80 transition-colors cursor-pointer shrink-0 active:scale-95"
@@ -104,21 +104,21 @@ export const Header: React.FC<HeaderProps> = ({ onToggleMobileMenu }) => {
 
             <button
               onClick={() => setActiveModule('dashboard')}
-              className="flex items-center gap-2 group text-left cursor-pointer focus:outline-none min-w-0"
+              className="flex items-center gap-2 group text-left cursor-pointer focus:outline-none shrink-0"
               id="brand-logo-button"
               title="Ir para o Painel Principal"
             >
               <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-amber-600 via-amber-700 to-amber-900 flex items-center justify-center shadow-md shadow-amber-900/20 ring-1 ring-amber-500/30 group-hover:scale-105 transition-transform shrink-0">
                 <Coffee className="w-4 h-4 sm:w-5 sm:h-5 text-amber-200" />
               </div>
-              <div className="min-w-0">
+              <div className="shrink-0">
                 <div className="flex items-center gap-1.5">
-                  <span className="font-extrabold text-sm sm:text-base tracking-tight text-amber-500 truncate">CAFÉ OS</span>
-                  <span className="hidden sm:inline-flex text-xs uppercase font-bold tracking-wider px-1.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30 shrink-0">
+                  <span className="font-extrabold text-sm sm:text-base tracking-tight text-amber-500 whitespace-nowrap">CAFÉ OS</span>
+                  <span className="hidden sm:inline-flex text-[10px] uppercase font-extrabold tracking-wider px-1.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30 shrink-0">
                     RADAR IA
                   </span>
                 </div>
-                <p className="hidden sm:block text-xs text-stone-400 font-medium truncate max-w-[130px] md:max-w-[200px]">
+                <p className="hidden sm:block text-[11px] text-stone-400 font-medium truncate max-w-[130px] md:max-w-[200px]">
                   <span className="text-amber-400/90 font-semibold">{getGreeting()}</span> • {property.name}
                 </p>
               </div>
@@ -126,12 +126,12 @@ export const Header: React.FC<HeaderProps> = ({ onToggleMobileMenu }) => {
           </div>
 
           {/* Right Section: Actions & Controls */}
-          <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
-            {/* Location & GPS Quick Config Button */}
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+            {/* Location & GPS Quick Config Button (Hidden on tiny mobile to preserve header breathing room; available in dashboard/menu) */}
             <button
               onClick={() => setIsReconfigureModalOpen(true)}
               id="location-header-pill"
-              className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-stone-800/80 hover:bg-stone-750 border border-stone-700/70 text-xs font-bold text-stone-200 transition-colors cursor-pointer"
+              className="hidden sm:flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-stone-800/80 hover:bg-stone-750 border border-stone-700/70 text-xs font-bold text-stone-200 transition-colors cursor-pointer shrink-0"
               title="Clique para alterar ou reconfigurar o município da fazenda"
             >
               <MapPin className="w-3.5 h-3.5 text-amber-400 shrink-0" />
@@ -156,7 +156,7 @@ export const Header: React.FC<HeaderProps> = ({ onToggleMobileMenu }) => {
             <button
               onClick={() => setIsAuthModalOpen(true)}
               id="cloud-sync-header-button"
-              className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border text-xs font-bold transition-all cursor-pointer shadow-sm active:scale-95 ${
+              className={`hidden sm:flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border text-xs font-bold transition-all cursor-pointer shadow-sm active:scale-95 shrink-0 ${
                 syncStatus === 'synced'
                   ? 'bg-emerald-950/40 hover:bg-emerald-900/50 border-emerald-800/60 text-emerald-400'
                   : syncStatus === 'syncing'
@@ -170,7 +170,7 @@ export const Header: React.FC<HeaderProps> = ({ onToggleMobileMenu }) => {
               ) : (
                 <Cloud className="w-3.5 h-3.5 text-emerald-400" />
               )}
-              <span className="hidden sm:inline">
+              <span className="hidden md:inline">
                 {firebaseUser && !firebaseUser.isAnonymous ? 'Nuvem Conectada' : 'Nuvem Firestore'}
               </span>
               <div className={`w-2 h-2 rounded-full ${syncStatus === 'synced' ? 'bg-emerald-400 animate-pulse' : 'bg-amber-400'}`} />

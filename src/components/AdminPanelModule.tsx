@@ -41,7 +41,7 @@ export const AdminPanelModule: React.FC = () => {
   ];
 
   return (
-    <div className="space-y-6 pb-12 animate-fadeIn" id="admin-panel-module-root">
+    <div className="space-y-4 sm:space-y-6 pb-4 sm:pb-6 animate-fadeIn" id="admin-panel-module-root">
       {/* Header */}
       <div className="bg-stone-900 border border-stone-800 rounded-3xl p-5 sm:p-6 shadow-lg flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
